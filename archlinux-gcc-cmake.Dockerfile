@@ -2,7 +2,6 @@ FROM archlinux:latest
 
 # Prepare build environment
 RUN pacman -Sy --noconfirm gcc \
-	&& pacman -Sy --noconfirm ruby rubygems rake \
 	&& pacman -Sy --noconfirm wget \
 	&& pacman -Sy --noconfirm git \
 	&& pacman -Sy --noconfirm openssl
@@ -25,7 +24,7 @@ RUN echo "*** Building SObjectizer ***" \
 	&& cmake -DCMAKE_INSTALL_PREFIX=target \
 		-DBUILD_ALL=ON \
 		-DCMAKE_BUILD_TYPE=Release .. \
-	&& cmake --build . --config Release --parallel 3 \
+	&& cmake --build . --config Release --parallel 8 \
 	&& cmake --build . --target test \
 	&& cmake --build . --target install
 
